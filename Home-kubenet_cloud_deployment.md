@@ -196,3 +196,19 @@ We can then simply test it by sending a post request to our pod at the /retrain 
 
 curl -d '{"dummy":"dummy"}' -H "Content-Type: application/json" -X POST http://localhost:12000/retrain
 Now we have a set up where we can set off our pipeline in an event-driven manner. We will continue to build up our pipeline in the same way. In the next article we will focus on the model training process and how we can couple Argo Workflows with MLflow for model training, experiment tracking, and model storage.
+
+<h2 id="w12" style="box-sizing: border-box; margin-top: 2.25rem; margin-bottom: 0px; font-weight: 600; line-height: 1.25; font-size: 1.75rem; color: rgb(50, 50, 93); font-family: proxima-nova, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Argo vs Airflow: Summary</h2><figure class="wp-block-table" style="box-sizing: border-box; display: block; margin-top: 1.25rem !important; margin-right: 0px; margin-bottom: 1rem; margin-left: 0px; overflow-x: auto; color: rgb(50, 50, 93); font-family: proxima-nova, sans-serif; font-size: 18px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+Feature | Argo | Airflow
+-- | -- | --
+Workflow Definition Language | YAML | Python
+Fault-Tolerant Scheduling | No | No
+Low Latency Scheduler | Yes | Yes
+Highly Parallel | Yes | No
+Third-Party Integrations | No | Yes
+Dynamic Workflows | Yes | No
+Event-Driven Workflows | Yes | No
+Parameterized Workflows | Yes | No
+Kubernetes Interaction | Yes | No
+
+<figcaption style="box-sizing: border-box; display: block; text-align: center; margin-bottom: 0.5rem; padding: 0px 0.5rem; width: 756px;">Argo vs Airflow</figcaption></figure><br class="Apple-interchange-newline">
